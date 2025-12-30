@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MilBase - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ MilBase Dashboard</h1>
+            <p>Visor Interactivo de Equipamiento Militar</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="list-tab">📋 Listado</button>
+            <button class="nav-tab" data-tab="stats-tab">📊 Estadísticas</button>
+            <button class="nav-tab" data-tab="info-tab">ℹ️ Información</button>
+        </div>
+
+        <div class="content">
+            <!-- Pestaña: Listado -->
+            <div id="list-tab" class="tab-content active">
+                <div class="controls">
+                    <select id="country-select" class="control-element"></select>
+                    <select id="type-select" class="control-element"></select>
+                    <input type="text" id="name-search" class="control-element search-box" placeholder="🔍 Buscar por nombre...">
+                </div>
+
+                <div id="loading" class="loading-spinner" style="display: none;"></div>
+                <div id="results-count"></div>
+                <div id="items-grid" class="items-grid">
+                    <!-- Las tarjetas de resultados se insertarán aquí -->
+                </div>
+                 <div id="no-results" style="display: none; text-align: center; padding: 2rem; font-size: 1.2rem;">No se encontraron resultados.</div>
+            </div>
+
+            <!-- Pestaña: Estadísticas -->
+            <div id="stats-tab" class="tab-content">
+                <h2 class="tab-title">Estadísticas Globales</h2>
+                <div id="stats-grid" class="stats">
+                    <!-- Las tarjetas de estadísticas se insertarán aquí -->
+                </div>
+            </div>
+
+            <!-- Pestaña: Información -->
+            <div id="info-tab" class="tab-content">
+                <div class="info-section">
+                    <h3>📚 Acerca de MilBase</h3>
+                    <p>Este sistema fue desarrollado para visualizar la base de datos de equipamiento militar de CMANO, utilizando una interfaz web moderna e interactiva. Los datos se procesan desde archivos JSON y se presentan para su fácil consulta y análisis.</p>
+                </div>
+                <div class="info-section">
+                    <h3>🔧 Tecnologías</h3>
+                    <p><strong>Procesamiento de Datos:</strong> Python con Pandas</p>
+                    <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript (ES6+)</p>
+                    <p><strong>Alojamiento de Datos:</strong> Google Sheets como backend CSV</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para la Vista de Detalles -->
+    <div id="details-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modal-title">Detalles del Ítem</h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
